@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda El Ahorro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div>
+      <p class="marca-chica">COMERCIO FAMILIAR</p>
+      <h1>TIENDA EL AHORRO</h1>
+      <p>Tu compra fácil, rápida y segura</p>
+    </div>
+    <div class="icono-tienda">🛒</div>
+  </header>
+
+  <main class="contenedor">
+    <section class="bienvenida">
+      <div>
+        <h2>Sistema de ventas</h2>
+        <p>Registrá productos, armá tu carrito y guardá las ventas en el historial.</p>
+      </div>
+      <span class="estado">Sistema activo</span>
+    </section>
+
+    <section class="panel">
+      <h2>1. Registrar productos</h2>
+      <form id="formProducto" class="formulario">
+        <div class="campo">
+          <label for="nombreProducto">Nombre del producto</label>
+          <input type="text" id="nombreProducto" placeholder="Ej: Yerba 1 kg" required>
+        </div>
+        <div class="campo">
+          <label for="categoriaProducto">Categoría</label>
+          <select id="categoriaProducto" required>
+            <option value="">Seleccionar categoría</option>
+            <option value="Almacén">Almacén</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Limpieza">Limpieza</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="precioProducto">Precio ($)</label>
+          <input type="number" id="precioProducto" min="1" step="0.01" placeholder="Ej: 2500" required>
+        </div>
+        <div class="campo">
+          <label for="stockProducto">Stock inicial</label>
+          <input type="number" id="stockProducto" min="0" step="1" placeholder="Ej: 10" required>
+        </div>
+        <button type="submit" class="boton principal">Agregar producto</button>
+      </form>
+      <p id="mensajeProducto" class="mensaje" aria-live="polite"></p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acción</th></tr></thead>
+          <tbody id="listaProductos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Carrito de compras</h2>
+      <form id="formCarrito" class="formulario carrito-form">
+        <div class="campo">
+          <label for="productoSeleccionado">Producto</label>
+          <select id="productoSeleccionado" required>
+            <option value="">Seleccioná un producto</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="cantidadProducto">Cantidad</label>
+          <input type="number" id="cantidadProducto" min="1" value="1" required>
+        </div>
+        <button type="submit" class="boton principal">Agregar al carrito</button>
+      </form>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th>Acción</th></tr></thead>
+          <tbody id="listaCarrito"></tbody>
+        </table>
+      </div>
+      <p id="mensajeCarrito" class="mensaje" aria-live="polite"></p>
+    </section>
+
+    <section class="panel resumen-panel">
+      <h2>3. Descuentos y totales</h2>
+      <div class="resumen">
+        <div><span>Subtotal</span><strong id="subtotal">$0,00</strong></div>
+        <div class="fila-descuento">
+          <label for="descuento">Descuento</label>
+          <select id="descuento">
+            <option value="0">Sin descuento (0%)</option>
+            <option value="5">5%</option>
+            <option value="10">10%</option>
+            <option value="15">15%</option>
+          </select>
+        </div>
+        <div><span>Descuento aplicado</span><strong id="montoDescuento">$0,00</strong></div>
+        <div><span>IVA (21%)</span><strong id="iva">$0,00</strong></div>
+        <div class="total"><span>TOTAL A PAGAR</span><strong id="total">$0,00</strong></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>4. Finalizar compra</h2>
+      <form id="formVenta" onsubmit="return validarVenta(event)">
+        <div class="campo">
+          <label for="nombreCliente">Nombre del cliente</label>
+          <input type="text" id="nombreCliente" name="nombreCliente" placeholder="Nombre y apellido" required>
+        </div>
+        <button type="submit" class="boton cobrar">Confirmar y guardar compra</button>
+      </form>
+      <p class="ayuda">La compra se guarda en el historial de este navegador. No se genera ningún ticket.</p>
+      <p id="mensajeVenta" class="mensaje" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="titulo-historial">
+        <div>
+          <h2>5. Historial de compras</h2>
+          <p class="ayuda">Todas las ventas realizadas quedan registradas en este navegador.</p>
+        </div>
+        <button type="button" id="limpiarHistorial" class="boton-secundario">Borrar historial</button>
+      </div>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>N.º venta</th><th>Fecha</th><th>Cliente</th><th>Total</th><th>Detalles</th></tr></thead>
+          <tbody id="listaHistorial"></tbody>
+        </table>
+      </div>
+      <p id="sinCompras" class="sin-compras">Todavía no hay compras registradas.</p>
+      <div id="detalleCompra" class="detalle-compra"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Tienda El Ahorro</strong> · Coronel Brandsen</p>
+    <p>Sistema de ventas desarrollado para el trabajo práctico</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
